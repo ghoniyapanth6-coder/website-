@@ -163,7 +163,7 @@ export const TestimonialsSection: React.FC = () => {
             // 05 • CLIENT REVIEWS & VERIFIED IMPACT
           </div>
 
-          <h2 className="font-headline font-bold text-5xl sm:text-6xl md:text-7xl uppercase tracking-tight text-ink-black leading-[0.92] mb-4">
+          <h2 className="font-headline font-bold text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-ink-black leading-[0.95] mb-4">
             PROVEN BY CLIENTS<span className="text-accent-red">.</span>
           </h2>
 
@@ -180,7 +180,7 @@ export const TestimonialsSection: React.FC = () => {
           </div>
 
           {/* Navigation Arrows */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handlePrev}
@@ -316,7 +316,7 @@ export const TestimonialsSection: React.FC = () => {
       {/* ========================================================= */}
       <div className="border-t-2 border-ink-black bg-white py-4 px-6 sm:px-10 lg:px-16 flex flex-wrap items-center justify-between gap-4">
         {/* Clickable Card Step Pills */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs font-black uppercase text-gray-500 mr-2 hidden sm:inline">
             SELECT CLIENT:
           </span>

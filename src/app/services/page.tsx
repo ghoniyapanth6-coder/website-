@@ -1086,8 +1086,8 @@ export default function ServicesPage() {
 
             {/* Direct Email Dispatch */}
             <div className="pt-6 border-t border-dashed border-neutral-300 font-mono text-xs font-bold text-neutral-600 flex flex-wrap items-center justify-between gap-3">
-              <span>DIRECT DISPATCH: HELLO@CODECLOVERS.DEV</span>
-              <span className="text-ink-black font-black">SAN FRANCISCO • EST. 2026</span>
+              <span>DIRECT DISPATCH: HR.CODECLOVERS@GMAIL.COM</span>
+              <span className="text-ink-black font-black">RAJKOT, INDIA • EST. 2026</span>
             </div>
           </div>
 
