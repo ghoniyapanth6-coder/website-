@@ -139,7 +139,7 @@ export const SimpleContactForm: React.FC = () => {
                     placeholder="e.g. Aarav Patel"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
+                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-base sm:text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
                   />
                 </div>
 
@@ -153,7 +153,7 @@ export const SimpleContactForm: React.FC = () => {
                     placeholder="e.g. aarav@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
+                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-base sm:text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
                   />
                 </div>
               </div>
@@ -169,7 +169,7 @@ export const SimpleContactForm: React.FC = () => {
                       aria-label="Country Code"
                       value={formData.countryCode}
                       onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
-                      className="w-[120px] shrink-0 p-3.5 border-2 border-r-0 border-ink-black bg-paper-beige focus:bg-accent-yellow/10 text-xs font-mono font-bold text-ink-black focus:outline-none shadow-brut-xs cursor-pointer"
+                      className="w-[105px] sm:w-[125px] shrink-0 px-2.5 py-3.5 border-2 border-r-0 border-ink-black bg-paper-beige focus:bg-accent-yellow/10 text-xs font-mono font-bold text-ink-black focus:outline-none shadow-brut-xs cursor-pointer"
                     >
                       {COUNTRY_CODES.map((c, idx) => (
                         <option key={`${c.iso}-${idx}`} value={c.code}>
@@ -194,7 +194,7 @@ export const SimpleContactForm: React.FC = () => {
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-bold text-ink-black focus:outline-none shadow-brut-xs cursor-pointer uppercase font-mono"
+                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-base sm:text-sm font-bold text-ink-black focus:outline-none shadow-brut-xs cursor-pointer uppercase font-mono"
                   >
                     <option value="Next.js Web Development">01 // NEXT.JS WEB DEVELOPMENT</option>
                     <option value="Software Development">02 // SOFTWARE DEVELOPMENT</option>
@@ -236,7 +236,7 @@ export const SimpleContactForm: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4.5 px-8 bg-ink-black text-white hover:bg-accent-yellow hover:text-ink-black disabled:bg-neutral-600 border-2 border-ink-black font-mono font-black text-sm uppercase tracking-wider transition-all duration-150 shadow-brut flex items-center justify-center gap-3 cursor-pointer group disabled:cursor-not-allowed"
+                  className="w-full py-4 px-6 sm:px-8 bg-ink-black text-white hover:bg-accent-yellow hover:text-ink-black disabled:bg-neutral-600 border-2 border-ink-black font-mono font-black text-sm uppercase tracking-wider transition-all duration-150 shadow-brut flex items-center justify-center gap-3 cursor-pointer group disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -380,7 +380,7 @@ export const SimpleContactForm: React.FC = () => {
         </div>
 
         {/* Bottom Studio Signature */}
-        <div className="pt-6 border-t-2 border-ink-black font-mono text-xs font-bold text-neutral-600 flex items-center justify-between mt-6">
+        <div className="pt-6 border-t-2 border-ink-black font-mono text-xs font-bold text-neutral-600 flex flex-wrap items-center justify-between gap-2 mt-6">
           <span>CODECLOVERS STUDIO</span>
           <span className="text-ink-black font-black">RAJKOT, INDIA • EST. 2026</span>
         </div>

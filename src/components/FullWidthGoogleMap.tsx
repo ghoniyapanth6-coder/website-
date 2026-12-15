@@ -40,7 +40,7 @@ export const FullWidthGoogleMap: React.FC = () => {
       </div>
 
       {/* Full-Width Live Interactive Google Maps Iframe */}
-      <div className="w-full h-[400px] sm:h-[480px] lg:h-[520px] relative bg-neutral-100">
+      <div className="w-full h-[300px] sm:h-[440px] lg:h-[520px] relative bg-neutral-100">
         <iframe
           title="CodeClovers Studio Rajkot Gujarat Headquarters Map"
           src="https://maps.google.com/maps?q=Rajkot,Gujarat,India&t=&z=13&ie=UTF8&iwloc=&output=embed"
