@@ -33,12 +33,12 @@ export interface IAgencySettings extends Document {
 
 const AddressSchema = new Schema(
   {
-    street: { type: String, default: "Market Street, SoMa District" },
-    city: { type: String, default: "San Francisco" },
-    state: { type: String, default: "CA" },
-    zip: { type: String, default: "94103" },
-    country: { type: String, default: "United States" },
-    coordinates: { type: String, default: "37.7749° N, 122.4194° W" },
+    street: { type: String, default: "Rajkot" },
+    city: { type: String, default: "Rajkot" },
+    state: { type: String, default: "Gujarat" },
+    zip: { type: String, default: "360001" },
+    country: { type: String, default: "India" },
+    coordinates: { type: String, default: "22.3039° N, 70.8022° E" },
   },
   { _id: false }
 );
@@ -56,8 +56,8 @@ const SocialLinksSchema = new Schema(
 const AgencySettingsSchema = new Schema<IAgencySettings>(
   {
     agencyName: { type: String, required: true, default: "CodeClovers Studio" },
-    email: { type: String, required: true, default: "hello@codeclovers.dev" },
-    phone: { type: String, default: "+1 (415) 890-4221" },
+    email: { type: String, required: true, default: "hr.codeclovers@gmail.com" },
+    phone: { type: String, default: "+91 9662043633" },
     address: { type: AddressSchema, default: () => ({}) },
     siteTagline: {
       type: String,

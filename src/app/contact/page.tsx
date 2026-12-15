@@ -45,12 +45,12 @@ export default function ContactPage() {
     mainEntity: {
       "@type": "Organization",
       name: "CodeClovers",
-      email: "hello@codeclovers.dev",
-      telephone: "+1-415-555-0199",
+      email: "hr.codeclovers@gmail.com",
+      telephone: "+91-96620-43633",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "technical sales and project inquiry",
-        email: "hello@codeclovers.dev",
+        email: "hr.codeclovers@gmail.com",
         availableLanguage: ["English", "Hindi", "Gujarati"],
       },
     },
