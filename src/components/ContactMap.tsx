@@ -40,18 +40,18 @@ interface NodeLocation {
 const NODES: NodeLocation[] = [
   {
     id: "sf",
-    name: "SAN FRANCISCO HQ",
-    code: "SFO-PRIMARY-01",
-    city: "San Francisco, USA",
-    district: "SoMa Innovation District",
-    coords: "37.7749° N, 122.4194° W",
-    lat: 37.7749,
-    lng: -122.4194,
-    svgX: 135,
-    svgY: 125,
-    timezone: "America/Los_Angeles",
-    tzLabel: "PST / PDT (UTC-8)",
-    basePing: 14,
+    name: "RAJKOT HQ",
+    code: "RAJ-PRIMARY-01",
+    city: "Rajkot, India",
+    district: "Rajkot, Gujarat",
+    coords: "22.3039° N, 70.8022° E",
+    lat: 22.3039,
+    lng: 70.8022,
+    svgX: 395,
+    svgY: 165,
+    timezone: "Asia/Kolkata",
+    tzLabel: "IST (UTC+5:30)",
+    basePing: 12,
     role: "Senior Architecture & Systems Engineering",
     status: "PRIMARY HQ // SPRINT CORE",
     accentColor: "bg-accent-yellow",
@@ -148,7 +148,7 @@ export const ContactMap: React.FC = () => {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("hello@codeclovers.dev");
+      await navigator.clipboard.writeText("hr.codeclovers@gmail.com");
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2500);
     } catch {
@@ -504,7 +504,7 @@ export const ContactMap: React.FC = () => {
                     DIRECT INQUIRY DISPATCH
                   </div>
                   <div className="font-black text-ink-black text-xs sm:text-sm tracking-tight truncate">
-                    hello@codeclovers.dev
+                    hr.codeclovers@gmail.com
                   </div>
                 </div>
               </div>

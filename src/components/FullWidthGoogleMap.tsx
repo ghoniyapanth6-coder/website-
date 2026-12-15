@@ -14,7 +14,7 @@ export const FullWidthGoogleMap: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-400">
-                LIVE HEADQUARTERS LOCATION // SAN FRANCISCO, CA
+                LIVE HEADQUARTERS LOCATION // RAJKOT, GUJARAT
               </span>
             </div>
             <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-white leading-none mt-0.5">
@@ -25,10 +25,10 @@ export const FullWidthGoogleMap: React.FC = () => {
 
         <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs font-black uppercase">
           <span className="text-neutral-400 text-[11px] hidden md:inline-block">
-            COORDINATES: 37.7749° N, 122.4194° W
+            COORDINATES: 22.3039° N, 70.8022° E
           </span>
           <a
-            href="https://maps.google.com/?q=Market+Street+San+Francisco+CA"
+            href="https://maps.google.com/?q=Rajkot+Gujarat+India"
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-1.5 bg-accent-yellow text-ink-black border border-white/20 hover:bg-white transition-colors flex items-center gap-1.5 text-xs shadow-2xs"
@@ -42,8 +42,8 @@ export const FullWidthGoogleMap: React.FC = () => {
       {/* Full-Width Live Interactive Google Maps Iframe */}
       <div className="w-full h-[400px] sm:h-[480px] lg:h-[520px] relative bg-neutral-100">
         <iframe
-          title="CodeClovers Studio San Francisco Headquarters Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086438838384!2d-122.40316492348398!3d37.78802297198276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085806287c2b3e5%3A0xb35a0980c65365e8!2sMarket%20St%2C%20San%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1716300000000!5m2!1sen!2sus"
+          title="CodeClovers Studio Rajkot Gujarat Headquarters Map"
+          src="https://maps.google.com/maps?q=Rajkot,Gujarat,India&t=&z=13&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}
@@ -59,10 +59,10 @@ export const FullWidthGoogleMap: React.FC = () => {
             PHYSICAL DISPATCH
           </div>
           <div className="font-display font-black text-sm uppercase text-ink-black">
-            Market St &bull; SoMa District
+            Rajkot • Gujarat
           </div>
           <div className="font-sans text-xs text-neutral-600 mt-0.5">
-            San Francisco, CA 94103
+            Gujarat 360001 • India
           </div>
         </div>
       </div>

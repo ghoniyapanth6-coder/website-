@@ -235,6 +235,7 @@ export default function AdminPage() {
     quote: string;
     contractId: string;
     metricBadge: string;
+    websiteUrl: string;
     verified: boolean;
   }>({
     clientName: "",
@@ -244,6 +245,7 @@ export default function AdminPage() {
     quote: "",
     contractId: "CLV-2026",
     metricBadge: "+340% CONVERSION",
+    websiteUrl: "",
     verified: true,
   });
 
@@ -894,6 +896,7 @@ export default function AdminPage() {
       quote: "",
       contractId: `CLV-${Math.floor(1000 + Math.random() * 9000)}`,
       metricBadge: "+340% CONVERSION",
+      websiteUrl: "",
       verified: true,
     });
     setIsReviewModalOpen(true);
@@ -909,6 +912,7 @@ export default function AdminPage() {
       quote: rev.quote,
       contractId: rev.contractId,
       metricBadge: rev.metricBadge,
+      websiteUrl: rev.websiteUrl || "",
       verified: rev.verified,
     });
     setIsReviewModalOpen(true);
@@ -941,6 +945,7 @@ export default function AdminPage() {
                 quote: reviewForm.quote,
                 contractId: reviewForm.contractId,
                 metricBadge: reviewForm.metricBadge,
+                websiteUrl: reviewForm.websiteUrl.trim(),
                 verified: reviewForm.verified,
                 avatarInitials: initials,
               }
@@ -966,9 +971,10 @@ export default function AdminPage() {
         avatarBg: "bg-accent-yellow text-ink-black",
         contractId: reviewForm.contractId,
         metricBadge: reviewForm.metricBadge,
+        websiteUrl: reviewForm.websiteUrl.trim(),
       };
       setReviews([newRev, ...reviews]);
-      showToast("Testimonial Added", `Added 5-star review from ${newRev.clientName}.`);
+      showToast("Testimonial Added", `Added ${newRev.rating}-star review from ${newRev.clientName}.`);
     }
 
     setIsReviewModalOpen(false);
@@ -3929,6 +3935,17 @@ export default function AdminPage() {
                     className="w-full p-2 bg-[#F7F5EE] border-2 border-ink-black focus:outline-none focus:bg-white uppercase font-bold text-accent-red"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block font-bold mb-1">CLIENT WEBSITE URL</label>
+                <input
+                  type="url"
+                  placeholder="https://clientwebsite.com"
+                  value={reviewForm.websiteUrl}
+                  onChange={(e) => setReviewForm({ ...reviewForm, websiteUrl: e.target.value })}
+                  className="w-full p-2 bg-[#F7F5EE] border-2 border-ink-black focus:outline-none focus:bg-white font-mono text-xs"
+                />
               </div>
 
               <div className="pt-1 flex items-center gap-2">

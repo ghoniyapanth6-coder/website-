@@ -16,6 +16,7 @@ export interface IClientReview extends Document {
   metricDetail?: string;
   location?: string;
   category?: string;
+  websiteUrl?: string;
   techStack?: string[];
   createdAt: Date;
   updatedAt: Date;
@@ -49,6 +50,7 @@ const ClientReviewSchema = new Schema<IClientReview>(
     metricDetail: { type: String, default: "" },
     location: { type: String, default: "" },
     category: { type: String, default: "" },
+    websiteUrl: { type: String, default: "" },
     techStack: [{ type: String }],
   },
   {

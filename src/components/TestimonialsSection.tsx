@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Star, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Star, CheckCircle2, Globe } from "lucide-react";
 
 interface Testimonial {
   number: string;
@@ -18,111 +18,118 @@ interface Testimonial {
   quote: string;
   rating: number;
   contractId: string;
+  websiteUrl: string;
   techStack: string[];
 }
 
 const TESTIMONIALS_DATA: Testimonial[] = [
   {
     number: "01",
-    author: "Sarah Jenkins",
-    title: "VP of Engineering",
-    company: "GridFlow Systems",
-    location: "San Francisco, CA",
-    category: "CLOUD ARCHITECTURE",
-    avatarInitials: "SJ",
+    author: "Rohan Mehta",
+    title: "Founder",
+    company: "KathaCraft Studio",
+    location: "Ahmedabad, Gujarat",
+    category: "E-COMMERCE & SEO",
+    avatarInitials: "RM",
     avatarBg: "bg-accent-yellow text-ink-black",
-    metricBadge: "+340% CONVERSION RATE",
-    metricDetail: "0.19s LCP Load Time • 100/100 Core Web Vitals",
+    metricBadge: "+68% ORGANIC TRAFFIC",
+    metricDetail: "1.1s Page Load • Clean Product Catalog",
     quote:
-      "CodeClovers rebuilt our developer documentation and self-serve onboarding in Next.js 14. Our global Largest Contentful Paint dropped from 1.84s to 0.19s, and developer signup conversions jumped by 340% within 45 days. They write clean, uncompromising, production-grade code.",
+      "We moved our handicraft store from a slow template site to a custom Next.js build. Initial setup took a few extra days to fine-tune the shipping rules, but page speed improved right away and our Google search inquiries grew steadily over the next two months.",
     rating: 5,
-    contractId: "DEPL-4091",
-    techStack: ["Next.js 14", "RSC", "Vercel Edge", "Tailwind CSS"],
+    contractId: "WEB-4091",
+    websiteUrl: "https://kathacraft.in",
+    techStack: ["Next.js", "Technical SEO", "Razorpay", "Tailwind CSS"],
   },
   {
     number: "02",
-    author: "Marcus Vance",
-    title: "Co-Founder & CTO",
-    company: "NexusPay Global",
-    location: "New York, NY",
-    category: "B2B FINTECH & PAYMENTS",
-    avatarInitials: "MV",
+    author: "Neha Deshmukh",
+    title: "Operations Lead",
+    company: "MedTrack Clinics",
+    location: "Pune, Maharashtra",
+    category: "CUSTOM SOFTWARE",
+    avatarInitials: "ND",
     avatarBg: "bg-accent-red text-white",
-    metricBadge: "$2.4M ARR SCALED",
-    metricDetail: "+410% Inbound Pipeline • Sub-150ms TTFB",
+    metricBadge: "35% FASTER BOOKINGS",
+    metricDetail: "Patient Portal + WhatsApp Alerts",
     quote:
-      "Most agencies deliver flashy Figma files that break down the moment your engineers try to implement real-time financial tables. CodeClovers handed over strictly typed TypeScript with zero layout shifts and flawless WCAG AAA accessibility. We scaled to $2.4M ARR effortlessly.",
-    rating: 5,
-    contractId: "FIN-8820",
-    techStack: ["TypeScript", "Fastify", "PostgreSQL", "Tailwind CSS"],
+      "CodeClovers built our appointment and billing dashboard from scratch. Our staff needed a bit of training on the new reports view, and they stayed patient through two rounds of revisions. Everything runs smoothly on mobile and desktop now.",
+    rating: 4,
+    contractId: "SW-8820",
+    websiteUrl: "https://medtrackclinics.in",
+    techStack: ["React", "Node.js", "MongoDB", "REST API"],
   },
   {
     number: "03",
-    author: "Dr. Elena Rostova",
-    title: "Head of Product",
-    company: "Synapse Intelligence",
-    location: "Zurich, Switzerland",
-    category: "AI & DEEP LEARNING",
-    avatarInitials: "ER",
+    author: "Vikramaditya Jadeja",
+    title: "Managing Director",
+    company: "Saurashtra Precision Tools",
+    location: "Rajkot, Gujarat",
+    category: "B2B PORTAL & SEO",
+    avatarInitials: "VJ",
     avatarBg: "bg-ink-black text-accent-yellow",
-    metricBadge: "2.8M MONTHLY QUERIES",
-    metricDetail: "60 FPS Interactive Canvas • 0 Frame Drops",
+    metricBadge: "2.4x EXPORT INQUIRIES",
+    metricDetail: "Multi-Currency Catalog • Fast Indexing",
     quote:
-      "We needed a neo-brutalist interface that communicated raw computational power while remaining effortlessly intuitive for enterprise buyers. CodeClovers engineered custom canvas visualizers and dynamic telemetry monitors that directly helped close two Fortune 500 contracts.",
+      "Being based in Rajkot, it was easy to sit down with their team and explain our industrial product specs. They structured our catalog properly for Google indexing and made the RFQ form simple for overseas buyers to use.",
     rating: 5,
-    contractId: "AI-1049",
-    techStack: ["React 19", "WebGL / Canvas", "Tailwind CSS", "Zustand"],
+    contractId: "B2B-1049",
+    websiteUrl: "https://saurashtraprecision.com",
+    techStack: ["Next.js", "SEO Schema", "TypeScript", "Tailwind CSS"],
   },
   {
     number: "04",
-    author: "Julian Thorne",
-    title: "Founder & CEO",
-    company: "Kroma Apparel",
-    location: "London, UK",
-    category: "HEADLESS COMMERCE",
-    avatarInitials: "JT",
+    author: "Daniela Weber",
+    title: "Product Manager",
+    company: "NordicLedger App",
+    location: "Berlin, Germany",
+    category: "SAAS WEB APP",
+    avatarInitials: "DW",
     avatarBg: "bg-accent-yellow text-ink-black",
-    metricBadge: "+46.8% CHECKOUT RATE",
-    metricDetail: "62% Bounce Rate Reduction • 2.1x AOV",
+    metricBadge: "42% LESS SUPPORT TICKETS",
+    metricDetail: "Clean Onboarding • Role Permissions",
     quote:
-      "Migrating from a bloated Shopify theme to a bespoke CodeClovers Next.js headless storefront was the single highest-ROI decision we made this year. Mobile bounce rate dropped by 62%, catalog search responds instantaneously, and checkout completions surged by nearly 50%.",
-    rating: 5,
-    contractId: "COMM-7103",
-    techStack: ["Next.js App Router", "Shopify API", "Edge Cache", "Tailwind"],
+      "Solid engineering work and clear communication across time zones. A couple of minor UI edge cases came up during QA, which they fixed the same afternoon. Overall a very reliable team for full-stack TypeScript work.",
+    rating: 4,
+    contractId: "SAAS-7103",
+    websiteUrl: "https://nordicledger.io",
+    techStack: ["Next.js App Router", "PostgreSQL", "TypeScript", "Tailwind"],
   },
   {
     number: "05",
-    author: "Aris Thorne",
-    title: "Chief Architect",
-    company: "Polarity Robotics",
-    location: "Austin, TX",
-    category: "HARDWARE & ROBOTICS",
-    avatarInitials: "AT",
+    author: "Karanbir Singh",
+    title: "Co-Founder",
+    company: "FreshBasket Logistics",
+    location: "Surat, Gujarat",
+    category: "SOFTWARE & INVENTORY",
+    avatarInitials: "KS",
     avatarBg: "bg-ink-black text-white",
-    metricBadge: "< 8MS TELEMETRY LATENCY",
-    metricDetail: "100% Type-Safe • Full GitHub Transfer",
+    metricBadge: "99.9% ORDER SYNC",
+    metricDetail: "Live Stock Dashboard • GST Invoices",
     quote:
-      "CodeClovers is the only studio we have partnered with that truly respects engineering rigor. Their Swiss Grid design system brought clarity to our complex telemetry feeds, and their strict component isolation allowed our internal engineering team to extend the dashboard seamlessly.",
+      "Our old spreadsheet workflow was causing daily stock mismatches. Their custom inventory software automated GST billing and warehouse tracking without slowing down our dispatch team.",
     rating: 5,
-    contractId: "ROB-3312",
-    techStack: ["WebSockets", "Rust Edge", "Tailwind CSS", "Next.js 14"],
+    contractId: "ERP-3312",
+    websiteUrl: "https://freshbasketlogistics.in",
+    techStack: ["Node.js", "Express", "MongoDB", "Next.js"],
   },
   {
     number: "06",
-    author: "Danielle Chen",
-    title: "CMO & Growth Lead",
-    company: "Vantage Health Systems",
-    location: "Boston, MA",
-    category: "HEALTHCARE SAAS",
-    avatarInitials: "DC",
+    author: "Priya Nair",
+    title: "Marketing Head",
+    company: "Veritas EduTech",
+    location: "Bengaluru, Karnataka",
+    category: "SEO & LANDING PAGES",
+    avatarInitials: "PN",
     avatarBg: "bg-accent-red text-white",
-    metricBadge: "+290% DEMO LEADS",
-    metricDetail: "#1 Organic Search Ranking • 100/100 CWV",
+    metricBadge: "+54% COURSE SIGNUPS",
+    metricDetail: "Core Web Vitals 98/100 • Clean URLs",
     quote:
-      "Their technical SEO and server rendering setup delivered immediate organic dominance. Within eight weeks of launch, our organic search impressions tripled and high-intent inbound enterprise demo requests increased by 290%. They don't make excuses; they deliver mathematical results.",
-    rating: 5,
-    contractId: "MED-9024",
-    techStack: ["Next.js SSR", "Dynamic JSON-LD", "Cloudflare", "Lighthouse 100"],
+      "They audited our entire site, fixed duplicate meta tags, and rebuilt our course landing pages. Rankings took about six weeks to climb, which is realistic for SEO, and our cost per lead has dropped noticeably since then.",
+    rating: 4,
+    contractId: "SEO-9024",
+    websiteUrl: "https://veritasedu.in",
+    techStack: ["Next.js SSR", "Technical SEO", "JSON-LD", "Analytics"],
   },
 ];
 
@@ -215,13 +222,20 @@ export const TestimonialsSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* 5 Stars */}
+                {/* Star Rating */}
                 <div className="flex items-center gap-0.5 text-accent-red">
-                  {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-accent-red stroke-accent-red" />
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`w-3.5 h-3.5 ${
+                        i < t.rating
+                          ? "fill-accent-red stroke-accent-red"
+                          : "fill-transparent stroke-neutral-300"
+                      }`}
+                    />
                   ))}
                   <span className="font-mono text-[11px] font-black text-ink-black ml-1">
-                    5.0
+                    {t.rating}.0
                   </span>
                 </div>
               </div>
@@ -262,10 +276,24 @@ export const TestimonialsSection: React.FC = () => {
                   </div>
                   <div className="font-mono text-[10px] text-emerald-700 font-bold uppercase tracking-wider flex items-center gap-1 mt-0.5">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                    <span>CONTRACT #{t.contractId}</span>
+                    <span>CONTRACT #{t.contractId} • {t.location}</span>
                   </div>
                 </div>
               </div>
+
+              {/* Client Website Link */}
+              {t.websiteUrl && (
+                <a
+                  href={t.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-paper-beige hover:bg-accent-yellow border border-ink-black font-mono text-[11px] font-black text-ink-black transition-colors w-fit"
+                >
+                  <Globe className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.websiteUrl.replace(/^https?:\/\//, "")}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              )}
 
               {/* Tech Stack Pills */}
               <div className="flex flex-wrap gap-1.5 pt-1">
@@ -319,7 +347,7 @@ export const TestimonialsSection: React.FC = () => {
         <div className="flex items-center gap-4">
           <div className="hidden lg:flex items-center gap-2 font-mono text-xs font-bold text-neutral-600">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span>4.98 / 5.0 RATING ACROSS 42+ AUDITED DEPLOYMENTS</span>
+            <span>4.5 / 5.0 AVERAGE RATING FROM VERIFIED CLIENTS</span>
           </div>
 
           <Link

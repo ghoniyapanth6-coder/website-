@@ -3,11 +3,13 @@
 import React, { useState } from "react";
 import { Send, CheckCircle2, Mail, Phone, MapPin, Clock, ShieldCheck, ArrowUpRight } from "lucide-react";
 import confetti from "canvas-confetti";
+import { COUNTRY_CODES } from "@/data/countryCodes";
 
 export const SimpleContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    countryCode: "+91",
     phone: "",
     subject: "Next.js Web Development",
     message: "",
@@ -30,7 +32,9 @@ export const SimpleContactForm: React.FC = () => {
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
-          phone: formData.phone.trim() || undefined,
+          phone: formData.phone.trim()
+            ? `${formData.countryCode} ${formData.phone.trim()}`
+            : undefined,
           company: "Direct Web Inquiry",
           service: formData.subject,
           message: formData.message.trim(),
@@ -69,7 +73,7 @@ export const SimpleContactForm: React.FC = () => {
 
   const copyEmail = () => {
     if (navigator?.clipboard) {
-      navigator.clipboard.writeText("hello@codeclovers.dev");
+      navigator.clipboard.writeText("hr.codeclovers@gmail.com");
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2500);
     }
@@ -107,7 +111,14 @@ export const SimpleContactForm: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setIsSubmitted(false);
-                  setFormData({ name: "", email: "", phone: "", subject: "Next.js Web Development", message: "" });
+                  setFormData({
+                    name: "",
+                    email: "",
+                    countryCode: "+91",
+                    phone: "",
+                    subject: "Next.js Web Development",
+                    message: "",
+                  });
                 }}
                 className="px-8 py-3.5 bg-ink-black text-white font-mono text-xs font-black uppercase hover:bg-white hover:text-ink-black border-2 border-ink-black transition-colors shadow-brut-xs cursor-pointer"
               >
@@ -125,7 +136,7 @@ export const SimpleContactForm: React.FC = () => {
                   <input
                     required
                     type="text"
-                    placeholder="e.g. John Doe"
+                    placeholder="e.g. Aarav Patel"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
@@ -139,7 +150,7 @@ export const SimpleContactForm: React.FC = () => {
                   <input
                     required
                     type="email"
-                    placeholder="e.g. john@company.com"
+                    placeholder="e.g. aarav@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
@@ -153,13 +164,27 @@ export const SimpleContactForm: React.FC = () => {
                   <label className="block font-mono text-xs font-black uppercase text-ink-black mb-2">
                     PHONE NUMBER <span className="text-gray-400 font-normal">(OPTIONAL)</span>
                   </label>
-                  <input
-                    type="tel"
-                    placeholder="e.g. +1 (555) 000-0000"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
-                  />
+                  <div className="flex">
+                    <select
+                      aria-label="Country Code"
+                      value={formData.countryCode}
+                      onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
+                      className="w-[120px] shrink-0 p-3.5 border-2 border-r-0 border-ink-black bg-paper-beige focus:bg-accent-yellow/10 text-xs font-mono font-bold text-ink-black focus:outline-none shadow-brut-xs cursor-pointer"
+                    >
+                      {COUNTRY_CODES.map((c, idx) => (
+                        <option key={`${c.iso}-${idx}`} value={c.code}>
+                          {c.iso} ({c.code})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="tel"
+                      placeholder="e.g. 98765 43210"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full min-w-0 p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-medium text-ink-black focus:outline-none shadow-brut-xs transition-colors"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -172,12 +197,13 @@ export const SimpleContactForm: React.FC = () => {
                     className="w-full p-3.5 border-2 border-ink-black bg-white focus:bg-accent-yellow/10 text-sm font-bold text-ink-black focus:outline-none shadow-brut-xs cursor-pointer uppercase font-mono"
                   >
                     <option value="Next.js Web Development">01 // NEXT.JS WEB DEVELOPMENT</option>
-                    <option value="UI/UX Design Systems">02 // UI/UX DESIGN SYSTEMS</option>
-                    <option value="Strategic Branding & Identity">03 // BRANDING &amp; IDENTITY</option>
-                    <option value="Technical SEO & Speed">04 // TECHNICAL SEO &amp; SPEED</option>
-                    <option value="Full-Stack Node.js Architecture">05 // FULL-STACK BACKEND</option>
-                    <option value="Continuous Retained SLA">06 // CONTINUOUS RETAINED SLA</option>
-                    <option value="General Technical Inquiry">07 // GENERAL INQUIRY</option>
+                    <option value="Software Development">02 // SOFTWARE DEVELOPMENT</option>
+                    <option value="SEO & Search Engine Optimization">03 // SEO &amp; ORGANIC GROWTH</option>
+                    <option value="UI/UX Design Systems">04 // UI/UX DESIGN SYSTEMS</option>
+                    <option value="Strategic Branding & Identity">05 // BRANDING &amp; IDENTITY</option>
+                    <option value="Full-Stack Node.js Architecture">06 // FULL-STACK BACKEND</option>
+                    <option value="Continuous Retained SLA">07 // CONTINUOUS RETAINED SLA</option>
+                    <option value="General Technical Inquiry">08 // GENERAL INQUIRY</option>
                   </select>
                 </div>
               </div>
@@ -263,10 +289,10 @@ export const SimpleContactForm: React.FC = () => {
                 <div>
                   <span className="text-[10px] font-bold text-gray-500 uppercase block">DIRECT EMAIL</span>
                   <a
-                    href="mailto:hello@codeclovers.dev"
+                    href="mailto:hr.codeclovers@gmail.com"
                     className="font-bold text-ink-black hover:text-accent-red transition-colors text-xs sm:text-sm"
                   >
-                    hello@codeclovers.dev
+                    hr.codeclovers@gmail.com
                   </a>
                 </div>
               </div>
@@ -287,10 +313,10 @@ export const SimpleContactForm: React.FC = () => {
               <div>
                 <span className="text-[10px] font-bold text-gray-500 uppercase block">STUDIO HOTLINE</span>
                 <a
-                  href="tel:+14158904221"
+                  href="tel:+919662043633"
                   className="font-bold text-ink-black hover:text-accent-red transition-colors text-xs sm:text-sm"
                 >
-                  +1 (415) 890-4221
+                  +91 9662043633
                 </a>
               </div>
             </div>
@@ -303,10 +329,10 @@ export const SimpleContactForm: React.FC = () => {
               <div>
                 <span className="text-[10px] font-bold text-gray-500 uppercase block">PHYSICAL LOCATION</span>
                 <span className="font-bold text-ink-black block leading-snug">
-                  Market Street, SoMa District
+                  Rajkot, Gujarat
                 </span>
                 <span className="text-neutral-600 text-[11px] block">
-                  San Francisco, CA 94103 • USA
+                  Gujarat 360001 • India
                 </span>
               </div>
             </div>
@@ -319,7 +345,7 @@ export const SimpleContactForm: React.FC = () => {
               <div>
                 <span className="text-[10px] font-bold text-gray-500 uppercase block">STUDIO OPERATING HOURS</span>
                 <span className="font-bold text-ink-black block">
-                  Monday – Friday: 9:00 AM – 6:00 PM PST
+                  Monday – Saturday: 9:30 AM – 6:30 PM IST
                 </span>
                 <span className="text-emerald-700 text-[11px] font-bold flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -344,7 +370,7 @@ export const SimpleContactForm: React.FC = () => {
               Skip the email back-and-forth. Book a 30-minute technical session directly with our Lead Architect to review your codebase or product specifications.
             </p>
             <a
-              href="mailto:hello@codeclovers.dev?subject=Schedule%2030-Min%20Technical%20Architecture%20Call"
+              href="mailto:hr.codeclovers@gmail.com?subject=Schedule%2030-Min%20Technical%20Architecture%20Call"
               className="inline-flex items-center gap-1.5 font-mono text-xs font-black uppercase text-ink-black hover:text-accent-red transition-colors"
             >
               <span>REQUEST ARCHITECT CALENDAR LINK</span>
@@ -356,7 +382,7 @@ export const SimpleContactForm: React.FC = () => {
         {/* Bottom Studio Signature */}
         <div className="pt-6 border-t-2 border-ink-black font-mono text-xs font-bold text-neutral-600 flex items-center justify-between mt-6">
           <span>CODECLOVERS STUDIO</span>
-          <span className="text-ink-black font-black">SAN FRANCISCO • EST. 2026</span>
+          <span className="text-ink-black font-black">RAJKOT, INDIA • EST. 2026</span>
         </div>
       </div>
     </div>
